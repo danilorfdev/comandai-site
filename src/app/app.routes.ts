@@ -10,7 +10,8 @@ const SOFTWARE = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Comandaí',
-  description: 'Sistema de pedidos pela mesa com QR Code para lanchonetes e restaurantes: o cliente pede pelo celular e a cozinha recebe na hora.',
+  description: 'Sistema de pedidos pela mesa com QR Code para lanchonetes, bares, pizzarias e restaurantes: cardápio digital no celular do cliente, comanda eletrônica, tela da cozinha e fechamento de conta.',
+  publisher: { '@id': `${SITE.url}/#organizacao` },
   url: `${SITE.url}/`,
   image: `${SITE.url}/og-image.png`,
   applicationCategory: 'BusinessApplication',
@@ -58,7 +59,7 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/inicio.component').then((m) => m.InicioComponent),
     data: seo({
       titulo: 'Comandaí: sistema de pedidos pela mesa com QR Code',
-      descricao: 'O cliente escaneia o QR Code da mesa, pede pelo celular e o pedido chega na hora na cozinha e no caixa. Teste grátis por 14 dias.',
+      descricao: 'Cardápio digital e comanda eletrônica: o cliente lê o QR Code da mesa, pede pelo celular e o pedido chega na hora na cozinha e no caixa. 14 dias grátis.',
       caminho: '/',
       dados: [SOFTWARE],
     }),
@@ -67,7 +68,7 @@ export const routes: Routes = [
     path: 'planos',
     loadComponent: () => import('./paginas/planos.component').then((m) => m.PlanosComponent),
     data: seo({
-      titulo: 'Planos e preços · Comandaí',
+      titulo: 'Planos e preços do sistema de comanda · Comandaí',
       nome: 'Planos',
       descricao: `Sistema de comanda pelo QR Code a partir de R$ ${preco(menorPreco).replace('.', ',')} por mês. Do pedido na mesa à conta fechada. 14 dias grátis, sem cartão.`,
       caminho: '/planos',
@@ -78,7 +79,7 @@ export const routes: Routes = [
     path: 'como-funciona',
     loadComponent: () => import('./paginas/como-funciona.component').then((m) => m.ComoFuncionaComponent),
     data: seo({
-      titulo: 'Como funciona o pedido pela mesa · Comandaí',
+      titulo: 'Como funciona o pedido pelo QR Code da mesa · Comandaí',
       nome: 'Como funciona',
       descricao: 'Do QR Code da mesa ao fechamento da conta: veja como o cliente pede pelo celular, a cozinha recebe na hora e o caixa fecha a mesa.',
       caminho: '/como-funciona',
@@ -88,7 +89,7 @@ export const routes: Routes = [
     path: 'duvidas',
     loadComponent: () => import('./paginas/duvidas.component').then((m) => m.DuvidasComponent),
     data: seo({
-      titulo: 'Dúvidas frequentes · Comandaí',
+      titulo: 'Dúvidas sobre o sistema de pedidos pela mesa · Comandaí',
       nome: 'Dúvidas',
       descricao: 'Precisa de app? Como a cozinha recebe o pedido? Quanto custa? Respostas sobre o sistema de pedidos pela mesa do Comandaí.',
       caminho: '/duvidas',

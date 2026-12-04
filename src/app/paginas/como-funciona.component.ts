@@ -10,8 +10,8 @@ import { IconeComponent } from '../ui/icone.component';
   template: `
     <section class="container pilha abertura-pagina">
       <p class="rotulo">Como funciona</p>
-      <h1 class="titulo-pagina">Do cadastro ao primeiro pedido no mesmo dia</h1>
-      <p class="abertura">Você monta o cardápio, cola os QR Codes nas mesas e pronto. Veja o caminho de um pedido, do celular do cliente até o fechamento da conta.</p>
+      <h1 class="titulo-pagina">Como funciona o pedido pelo QR Code da mesa</h1>
+      <p class="abertura">Do cadastro ao primeiro pedido no mesmo dia: você monta o cardápio digital, cola os QR Codes nas mesas e pronto. Veja o caminho de um pedido, do celular do cliente até o fechamento da conta.</p>
     </section>
 
     <section class="container" style="padding-bottom: 80px" aria-label="Passo a passo">
@@ -94,7 +94,7 @@ import { IconeComponent } from '../ui/icone.component';
     <section class="container secao chamada">
       <div class="pilha" style="gap: 8px">
         <h2 class="titulo-secao" style="font-size: 32px">Quer ver funcionando no seu salão?</h2>
-        <p class="suave">Crie a conta e teste por 14 dias, com tudo liberado.</p>
+        <p class="suave">Crie a conta e teste por 14 dias, com o plano Profissional liberado.</p>
       </div>
       <div class="acoes">
         <a class="btn btn-primario btn-g" [href]="cadastro">Criar conta grátis</a>
@@ -135,7 +135,7 @@ export class ComoFuncionaComponent {
       detalhes: ['Adicionais com preço: + bacon, + queijo, sem cebola', 'Bebidas de geladeira vão direto para o salão, sem passar pela cozinha'] },
     { quem: 'Dono', titulo: 'Imprima os QR Codes das mesas',
       texto: 'Cada mesa tem um QR Code próprio. É só imprimir e colar na mesa ou numa plaquinha.',
-      detalhes: ['Precisa trocar um QR? Gere outro na hora e o antigo deixa de valer', 'Monte o mapa do salão arrastando as mesas para o lugar certo'] },
+      detalhes: ['Precisa trocar um QR? Gere outro na hora e o antigo deixa de valer', 'No Profissional, monte o mapa do salão arrastando as mesas para o lugar certo'] },
     { quem: 'Cliente', titulo: 'O cliente lê o QR e faz o pedido',
       texto: 'Ele aponta a câmera, vê o cardápio no celular, escolhe os itens com adicionais e observações e envia.',
       detalhes: ['Não precisa baixar app nem criar conta', 'Quem está na mesma mesa entra na mesma conta com um código de 4 números'] },
@@ -144,10 +144,10 @@ export class ComoFuncionaComponent {
       detalhes: ['O painel toca até alguém liberar ou recusar', 'Se o cliente preferir, o garçom lança o pedido pelo celular dele'] },
     { quem: 'Cozinha', titulo: 'A cozinha recebe e prepara',
       texto: 'O pedido aparece na tela da cozinha com alarme. A equipe marca quando está preparando e quando fica pronto.',
-      detalhes: ['Alerta quando um pedido está demorando', 'Via da cozinha para imprimir em impressora de 80 mm'] },
+      detalhes: ['Alerta quando um pedido está demorando (no Profissional, pelo tempo de preparo de cada item)', 'Via da cozinha para imprimir em impressora de 80 mm', 'O cliente acompanha no celular quantos pedidos estão na frente do dele'] },
     { quem: 'Caixa', titulo: 'O caixa fecha a conta',
       texto: 'O cliente pede a conta pelo celular e o salão é avisado. O caixa confere, dá desconto se quiser e registra a forma de pagamento.',
-      detalhes: ['Dinheiro, Pix, débito ou crédito, com cálculo de troco', 'Ao fechar, a mesa fica livre para o próximo cliente'] },
+      detalhes: ['Dinheiro, Pix, débito ou crédito, com cálculo de troco e valor por pessoa', 'No Profissional, conta separada e pagamento misto', 'Ao fechar, a mesa fica livre para o próximo cliente'] },
   ];
   readonly protecao = [
     { titulo: 'O salão libera a mesa', texto: 'O primeiro pedido de uma mesa livre só vai para a cozinha depois que alguém da equipe confirma.' },
@@ -156,7 +156,7 @@ export class ComoFuncionaComponent {
   ];
   readonly perfis = [
     { nome: 'Dono', texto: 'Tudo do restaurante: cardápio, mesas, equipe, histórico e o painel de vendas.' },
-    { nome: 'Gerente', texto: 'Cardápio, mesas, salão, cozinha e relatórios. Não mexe na equipe.' },
+    { nome: 'Gerente', texto: 'Cardápio, mesas, salão, cozinha e relatórios. Não mexe na equipe. A partir do Profissional.' },
     { nome: 'Caixa', texto: 'Salão, contas das mesas e recebimento.' },
     { nome: 'Garçom', texto: 'Abre mesa, lança pedido e entrega. Não fecha conta nem dá desconto.' },
     { nome: 'Cozinha', texto: 'Só a fila de pedidos, com alarme e alerta de atraso.' },

@@ -8,6 +8,8 @@ type Periodo = 'anual' | 'mensal';
 
 /** Mostra a faixa "Fundadores". Desligue quando as vagas acabarem. */
 const MOSTRAR_FUNDADORES = true;
+/** Vagas de fundador que restam (ex.: '7'). Vazio = a frase "Restam N vagas" não aparece. */
+const VAGAS_FUNDADORES = '';
 
 @Component({
   selector: 'cs-planos',
@@ -16,8 +18,8 @@ const MOSTRAR_FUNDADORES = true;
   template: `
     <section class="container abertura-planos">
       <p class="rotulo">Planos e preços</p>
-      <h1 class="titulo-pagina">Um plano para cada tamanho de salão</h1>
-      <p class="abertura">O Essencial já faz o ciclo completo da mesa, do QR Code à conta fechada. Os outros planos somam gestão, mais mesas e atendimento dedicado. Dá para trocar quando quiser.</p>
+      <h1 class="titulo-pagina">Planos do sistema de comanda pelo QR Code</h1>
+      <p class="abertura">Um plano para cada tamanho de salão. O Essencial já faz o ciclo completo da mesa, do cardápio digital à conta fechada. Os outros somam mais mesas, salão, caixa e gestão, e implantação acompanhada. Dá para trocar de plano quando quiser.</p>
       <div class="seletor" role="group" aria-label="Forma de pagamento">
         <button type="button" [class.ativo]="periodo() === 'mensal'" [attr.aria-pressed]="periodo() === 'mensal'"
                 (click)="periodo.set('mensal')">Mensal</button>
@@ -32,7 +34,7 @@ const MOSTRAR_FUNDADORES = true;
         <div class="fundadores">
           <span class="selo selo-mostarda">FUNDADORES</span>
           <strong>Os 10 primeiros restaurantes pagam 30% a menos durante 12 meses.</strong>
-          <span class="suave pequeno">Restam [VAGAS] vagas.</span>
+          @if (vagas) { <span class="suave pequeno">Restam {{ vagas }} vagas.</span> }
         </div>
       </div>
     }
@@ -185,6 +187,7 @@ export class PlanosComponent {
   readonly cadastro = cadastroUrl;
   readonly email = SITE.email;
   readonly fundadores = MOSTRAR_FUNDADORES;
+  readonly vagas = VAGAS_FUNDADORES;
   readonly duvidas = DUVIDAS_PLANOS;
   periodo = signal<Periodo>('anual');
 

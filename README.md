@@ -26,10 +26,9 @@ npm run preview    # serve o build para conferir como vai ficar no ar
 
 ### Antes de publicar, preencha
 
-- Em `site.ts`: WhatsApp, Instagram, razão social, CNPJ e endereço.
-- Na política de privacidade: data, nome do provedor de hospedagem e do meio de pagamento, prazos de guarda e nome do encarregado de dados. **Peça para um advogado revisar o texto.**
-- Em `conteudo.ts`: a regra de cancelamento do plano anual.
-- Em `planos.component.ts`: o número de vagas de fundador.
+- Em `site.ts`: WhatsApp, Instagram, razão social, CNPJ e endereço. Enquanto um campo estiver com `[...]`, o rodapé não mostra esse dado; o `npm run seo` lista o que ainda falta.
+- Na política de privacidade: nome do meio de pagamento e do encarregado de dados. Hospedagem, prazos e cópias de segurança seguem a política do sistema (`comandai-web`): mudou lá, mude aqui. **Peça para um advogado revisar o texto.**
+- Em `planos.component.ts`: o número de vagas de fundador (`VAGAS_FUNDADORES`).
 
 ## O que já vem de SEO
 
@@ -42,7 +41,7 @@ npm run preview    # serve o build para conferir como vai ficar no ar
   - Planos: Software com os três planos e seus preços;
   - Dúvidas: Perguntas frequentes;
   - páginas internas: trilha de navegação (Início › Planos).
-- **`sitemap.xml`** e **`robots.txt`** apontando para ele.
+- **`sitemap.xml`** e **`robots.txt`** apontando para ele. O `npm run seo` avisa se uma página nova ficar fora do sitemap.
 - **Página 404** de verdade (código 404 e `noindex`).
 - **Desempenho:** fontes no próprio site (sem Google Fonts), CSS e JS com cache de 1 ano, gzip, HTML sem script inline.
 - **Acessibilidade:** um `<h1>` por página, link "Pular para o conteúdo", foco visível e contraste da marca.

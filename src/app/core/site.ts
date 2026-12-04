@@ -10,7 +10,8 @@ export const SITE = {
   nome: 'Comandaí',
   slogan: 'Pediu, chegou.',
   email: 'contato@sistemacomandai.com.br',
-  emailPrivacidade: 'privacidade@sistemacomandai.com.br',
+  /** O mesmo e-mail que a política de privacidade do sistema (comandai-web /privacidade) indica para pedidos da LGPD. */
+  emailPrivacidade: 'contato@sistemacomandai.com.br',
   whatsapp: '[SEU WHATSAPP]',
   /** Link do WhatsApp (https://wa.me/55DDDNUMERO). Vazio = o botão leva ao e-mail. */
   whatsappLink: '',
@@ -26,6 +27,11 @@ export const SITE = {
   googleVerificacao: '',
 } as const;
 
+/** false enquanto o campo estiver vazio ou com o marcador "[...]": o site não mostra marcador para o visitante nem para o Google. */
+export const preenchido = (valor: string) => !!valor && !valor.startsWith('[');
+
+/** Termos de Uso: ficam no sistema (comandai-web), o mesmo texto aceito no cadastro. */
+export const termosUrl = `${SITE.appUrl}/termos`;
 export const cadastroUrl = `${SITE.appUrl}/cadastro`;
 export const entrarUrl = `${SITE.appUrl}/entrar`;
 export const contatoUrl = SITE.whatsappLink || `mailto:${SITE.email}`;

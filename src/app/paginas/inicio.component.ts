@@ -12,9 +12,12 @@ import { IconeComponent } from '../ui/icone.component';
     <!-- Abertura -->
     <section class="container hero">
       <div class="hero-texto pilha">
-        <p class="rotulo">Sistema de pedidos pela mesa</p>
-        <h1 class="hero-titulo">Pediu, chegou.</h1>
-        <p class="abertura">O cliente escaneia o QR Code da mesa, pede pelo celular e o pedido chega na hora na cozinha e no caixa. Sem app, sem fila e sem papel perdido.</p>
+        <!-- Um só <h1>, com o termo que as pessoas pesquisam e o slogan (visual igual: rótulo em cima, slogan grande) -->
+        <h1 class="hero-h1">
+          <span class="rotulo">Sistema de pedidos pela mesa com QR Code</span>
+          <span class="hero-titulo">Pediu, chegou.</span>
+        </h1>
+        <p class="abertura">Cardápio digital e comanda eletrônica num sistema só: o cliente escaneia o QR Code da mesa, pede pelo celular e o pedido chega na hora na cozinha e no caixa. Sem app, sem fila e sem papel perdido.</p>
         <div class="acoes">
           <a class="btn btn-primario btn-g" [href]="cadastro">Testar 14 dias grátis</a>
           <a class="btn btn-contorno btn-g" routerLink="/como-funciona">Ver como funciona</a>
@@ -100,8 +103,8 @@ import { IconeComponent } from '../ui/icone.component';
     <section class="container" style="padding-bottom: 80px">
       <div class="painel-escuro para-quem">
         <div class="pilha">
-          <h2 class="titulo-secao">Feito para quem vive o corre do salão</h2>
-          <p class="suave abertura">Lanchonete, pizzaria, bar, restaurante, açaí, espetinho. Se tem mesa e tem pedido, o Comandaí ajuda.</p>
+          <h2 class="titulo-secao">Sistema para restaurante, lanchonete, bar e pizzaria</h2>
+          <p class="suave abertura">Feito para quem vive o corre do salão: lanchonete, hamburgueria, pizzaria, bar, restaurante, açaí, espetinho. Se tem mesa e tem pedido, o Comandaí ajuda.</p>
         </div>
         <ul class="segmentos">
           @for (s of segmentos; track s) { <li>{{ s }}</li> }
@@ -135,6 +138,7 @@ import { IconeComponent } from '../ui/icone.component';
   styles: [`
     .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 72px; padding-bottom: 80px; }
     .hero-texto { flex: 999 1 460px; min-width: 0; gap: 20px; }
+    .hero-h1 { display: flex; flex-direction: column; gap: 20px; }
     .hero-titulo { font-size: clamp(48px, 7vw, 76px); line-height: 1; font-weight: 700; letter-spacing: -2px; }
     .ilustracao { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; position: relative; padding: 16px 0 124px; }
     .celular { width: 280px; border-radius: 40px; background: var(--texto); padding: 12px; box-shadow: 0 24px 60px rgba(31, 26, 23, .22); }
@@ -205,12 +209,12 @@ export class InicioComponent {
   readonly beneficios = [
     { icone: 'check', titulo: 'Pedido certo na cozinha', texto: 'Sem anotação ilegível: adicionais e "sem cebola" chegam escritos como o cliente pediu.' },
     { icone: 'equipe', titulo: 'Garçom livre para atender', texto: 'Menos ida e volta até a mesa. Quem prefere pedir ao garçom continua sendo atendido.' },
-    { icone: 'salao', titulo: 'Salão inteiro numa tela', texto: 'Mapa com as mesas livres, ocupadas e as que pediram a conta.' },
+    { icone: 'salao', titulo: 'Salão inteiro numa tela', texto: 'Mesas livres, ocupadas, com pedido novo e as que pediram a conta. No Profissional, também no mapa do salão.' },
     { icone: 'fechar', titulo: 'Acabou? Some do cardápio', texto: 'Marque o item como esgotado com um toque e ninguém pede o que a cozinha não tem.' },
-    { icone: 'grafico', titulo: 'Vendas na palma da mão', texto: 'Faturamento do dia, ticket médio, mais vendidos e horários de pico no painel do dono.' },
+    { icone: 'grafico', titulo: 'Vendas na palma da mão', texto: 'Faturamento e ticket médio do dia no painel do dono. No Profissional, mais vendidos, vendas hora a hora e comparação com a semana anterior.' },
     { icone: 'cadeado', titulo: 'Mesa protegida', texto: 'Só quem está na mesa consegue pedir: o salão libera a mesa e os outros entram com um código.' },
   ];
-  readonly segmentos = ['Lanchonete', 'Pizzaria', 'Restaurante', 'Bar', 'Açaí', 'Espetinho'];
+  readonly segmentos = ['Lanchonete', 'Hamburgueria', 'Pizzaria', 'Restaurante', 'Bar', 'Açaí', 'Espetinho'];
   readonly rapidas = [
     { pergunta: 'Preciso baixar algum app?', resposta: 'Não. O cliente usa a câmera do celular e a equipe usa no navegador ou instala no tablet.' },
     { pergunta: 'E quem não quer usar o celular?', resposta: 'O garçom lança o pedido pelo celular dele e tudo segue o mesmo caminho até a cozinha.' },

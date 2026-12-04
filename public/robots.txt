@@ -1,6 +1,7 @@
 # Comandaí — https://sistemacomandai.com.br
+# Tudo liberado. A página de erro (/404) não é bloqueada aqui de propósito:
+# ela já sai com "noindex", e o Google só lê essa tag se puder abrir a página.
 User-agent: *
 Allow: /
-Disallow: /404
 
 Sitemap: https://sistemacomandai.com.br/sitemap.xml

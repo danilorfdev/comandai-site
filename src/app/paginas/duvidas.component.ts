@@ -10,7 +10,7 @@ import { IconeComponent } from '../ui/icone.component';
   template: `
     <section class="container estreito pilha abertura-pagina">
       <p class="rotulo">Dúvidas frequentes</p>
-      <h1 class="titulo-pagina">Tudo o que perguntam antes de começar</h1>
+      <h1 class="titulo-pagina">Dúvidas sobre o sistema de pedidos pela mesa</h1>
       <p class="abertura">Não achou a sua dúvida? Mande uma mensagem para <a [href]="'mailto:' + email">{{ email }}</a>.</p>
       <div class="filtros" role="group" aria-label="Filtrar por assunto">
         @for (f of filtros; track f.id) {

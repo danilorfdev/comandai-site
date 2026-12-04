@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE, cadastroUrl, entrarUrl } from '../core/site';
+import { SITE, cadastroUrl, entrarUrl, preenchido, termosUrl } from '../core/site';
 
 @Component({
   selector: 'cs-rodape',
@@ -26,18 +26,19 @@ import { SITE, cadastroUrl, entrarUrl } from '../core/site';
             <a [href]="cadastro">Criar conta grátis</a>
             <a [href]="entrar">Entrar</a>
             <a routerLink="/privacidade">Política de privacidade</a>
+            <a [href]="termos">Termos de uso</a>
           </nav>
           <div>
             <h2 class="rotulo">Contato</h2>
             <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-            @if (site.whatsappLink) { <a [href]="site.whatsappLink" rel="noopener">WhatsApp: {{ site.whatsapp }}</a> }
-            @else { <span>WhatsApp: {{ site.whatsapp }}</span> }
-            @if (site.instagramLink) { <a [href]="site.instagramLink" rel="noopener">Instagram: {{ site.instagram }}</a> }
-            @else { <span>Instagram: {{ site.instagram }}</span> }
+            @if (site.whatsappLink) { <a [href]="site.whatsappLink" rel="noopener">WhatsApp{{ temWhatsapp ? ': ' + site.whatsapp : '' }}</a> }
+            @else if (temWhatsapp) { <span>WhatsApp: {{ site.whatsapp }}</span> }
+            @if (site.instagramLink) { <a [href]="site.instagramLink" rel="noopener">Instagram{{ temInstagram ? ': ' + site.instagram : '' }}</a> }
+            @else if (temInstagram) { <span>Instagram: {{ site.instagram }}</span> }
           </div>
         </div>
         <div class="base">
-          <span>© {{ ano }} Comandaí · {{ site.razaoSocial }} · CNPJ {{ site.cnpj }}</span>
+          <span>© {{ ano }} Comandaí{{ empresa }}</span>
           <span>Feito no Brasil</span>
         </div>
       </div>
@@ -61,5 +62,11 @@ export class RodapeComponent {
   readonly site = SITE;
   readonly cadastro = cadastroUrl;
   readonly entrar = entrarUrl;
+  readonly termos = termosUrl;
+  readonly temWhatsapp = preenchido(SITE.whatsapp);
+  readonly temInstagram = preenchido(SITE.instagram);
+  /** " · Razão Social · CNPJ 00..." — só entra quando os dados da empresa estiverem preenchidos no site.ts. */
+  readonly empresa = [preenchido(SITE.razaoSocial) ? SITE.razaoSocial : '', preenchido(SITE.cnpj) ? `CNPJ ${SITE.cnpj}` : '']
+    .filter(Boolean).map((p) => ` · ${p}`).join('');
   readonly ano = new Date().getFullYear();
 }

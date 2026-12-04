@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../core/site';
+import { SITE, termosUrl } from '../core/site';
 
 /** Data mostrada no topo. Atualize sempre que mudar o texto. */
-const ATUALIZADA_EM = '[DATA DA PUBLICAÇÃO]';
+const ATUALIZADA_EM = '3 de dezembro de 2026';
 
 @Component({
   selector: 'cs-privacidade',
@@ -88,18 +88,19 @@ const ATUALIZADA_EM = '[DATA DA PUBLICAÇÃO]';
         <h2 id="navegador">5. Cookies e armazenamento no navegador</h2>
         <p>Este site não usa cookies. No sistema, usamos apenas o necessário para ele funcionar:</p>
         <ul>
-          <li><strong>Cookie de sessão:</strong> mantém a equipe conectada. É protegido contra leitura por scripts e vale por até [30] dias sem uso.</li>
-          <li><strong>Preferência de tema:</strong> lembra se você escolheu o modo claro ou escuro, guardada só no seu aparelho.</li>
-          <li><strong>Sessão da mesa:</strong> a chave temporária do cliente na mesa, descrita acima.</li>
+          <li><strong>Cookie de sessão:</strong> mantém a equipe conectada. É protegido contra leitura por scripts, vale por até 7 dias sem uso e expira em no máximo 30 dias.</li>
+          <li><strong>Preferências:</strong> tema claro ou escuro e som dos alertas, guardadas só no seu aparelho.</li>
+          <li><strong>Sessão da mesa:</strong> a chave temporária do cliente na mesa, descrita acima, e o pedido que ele ainda está montando.</li>
         </ul>
-        <p>Não usamos cookies de publicidade nem de rastreamento de terceiros. [SE INSTALAR UMA FERRAMENTA DE ESTATÍSTICAS DE VISITAS, DESCREVA AQUI.]</p>
+        <p>As fontes do sistema são carregadas do Google Fonts. Para isso, o navegador se conecta aos servidores do Google, que recebem o endereço IP.</p>
+        <!-- Se instalar uma ferramenta de estatísticas de visitas (Analytics etc.), descreva aqui e libere o domínio dela na CSP do nginx. -->
+        <p>Não usamos cookies de publicidade nem de rastreamento de terceiros.</p>
 
         <h2 id="compartilhamento">6. Com quem compartilhamos</h2>
         <p>Compartilhamos dados apenas com quem nos ajuda a prestar o serviço, e só o necessário:</p>
         <ul>
-          <li><strong>Hospedagem:</strong> [NOME DO PROVEDOR], que mantém os servidores do Comandaí no Brasil.</li>
+          <li><strong>Hospedagem:</strong> Hostinger, que mantém o servidor do Comandaí no Brasil.</li>
           <li><strong>Cópia de segurança:</strong> Google Drive, onde guardamos uma cópia diária do banco de dados. Os servidores do Google podem ficar fora do Brasil; nesse caso, a transferência segue as garantias exigidas pela LGPD (art. 33).</li>
-          <li><strong>Pagamentos:</strong> [NOME DO MEIO DE PAGAMENTO], para processar a cobrança da assinatura do restaurante.</li>
           <li><strong>Autoridades:</strong> quando houver obrigação legal ou ordem judicial.</li>
         </ul>
 
@@ -107,9 +108,9 @@ const ATUALIZADA_EM = '[DATA DA PUBLICAÇÃO]';
         <p>Os dados ficam em servidores no Brasil, com cópia de segurança diária.</p>
         <ul>
           <li><strong>Enquanto a conta estiver ativa:</strong> guardamos os dados necessários para o serviço funcionar, inclusive o histórico de pedidos e contas, que aparece nos relatórios do restaurante.</li>
-          <li><strong>Depois do cancelamento:</strong> os dados ficam bloqueados por [PRAZO, EX.: 6 MESES], para o caso de o restaurante voltar, e depois são apagados ou anonimizados.</li>
+          <li><strong>Depois do cancelamento:</strong> os dados ficam bloqueados, para o caso de o restaurante voltar, e são excluídos em até 90 dias, salvo o que a lei obrigar a manter.</li>
           <li><strong>Registros de acesso:</strong> guardados por pelo menos 6 meses, como exige o Marco Civil da Internet (art. 15 da Lei nº 12.965/2014).</li>
-          <li><strong>Cópias de segurança:</strong> apagadas automaticamente em até [PRAZO, EX.: 30 DIAS].</li>
+          <li><strong>Cópias de segurança:</strong> as diárias são guardadas por 7 dias e as semanais por 4 semanas; depois são apagadas automaticamente.</li>
         </ul>
 
         <h2 id="seguranca">8. Segurança</h2>
@@ -132,11 +133,12 @@ const ATUALIZADA_EM = '[DATA DA PUBLICAÇÃO]';
           <li>informações sobre com quem compartilhamos seus dados;</li>
           <li>a exclusão dos dados tratados com o seu consentimento, quando for o caso.</li>
         </ul>
-        <p>Para exercer esses direitos, escreva para <a [href]="'mailto:' + site.emailPrivacidade">{{ site.emailPrivacidade }}</a>. Respondemos em até [15] dias. Se você foi cliente de um restaurante, também pode fazer o pedido diretamente a ele.</p>
+        <p>Para exercer esses direitos, escreva para <a [href]="'mailto:' + site.emailPrivacidade">{{ site.emailPrivacidade }}</a>. Respondemos em até 15 dias. Se você foi cliente de um restaurante, também pode fazer o pedido diretamente a ele.</p>
         <p>Você também pode apresentar reclamação à ANPD, em <a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>.</p>
 
         <h2 id="alteracoes">10. Alterações nesta política</h2>
         <p>Podemos atualizar esta política quando o serviço mudar. A data da última atualização fica no topo da página. Se a mudança for importante, avisaremos os restaurantes por e-mail ou dentro do sistema.</p>
+        <p>As regras de contratação, pagamento e cancelamento estão nos <a [href]="termos" rel="noopener">Termos de uso</a>.</p>
 
         <h2 id="contato">11. Contato</h2>
         <p>Encarregado pelo tratamento de dados pessoais: <strong>[NOME DO ENCARREGADO]</strong><br>
@@ -168,6 +170,7 @@ const ATUALIZADA_EM = '[DATA DA PUBLICAÇÃO]';
 export class PrivacidadeComponent {
   readonly site = SITE;
   readonly atualizada = ATUALIZADA_EM;
+  readonly termos = termosUrl;
   readonly secoes = [
     { id: 'resumo', nome: 'Resumo' },
     { id: 'quem', nome: 'Quem somos' },
