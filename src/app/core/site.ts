@@ -12,9 +12,10 @@ export const SITE = {
   email: 'contato@sistemacomandai.com.br',
   /** O mesmo e-mail que a política de privacidade do sistema (comandai-web /privacidade) indica para pedidos da LGPD. */
   emailPrivacidade: 'contato@sistemacomandai.com.br',
-  whatsapp: '[SEU WHATSAPP]',
+  /** WhatsApp do suporte e atendimento. */
+  whatsapp: '(31) 9091-3839',
   /** Link do WhatsApp (https://wa.me/55DDDNUMERO). Vazio = o botão leva ao e-mail. */
-  whatsappLink: '',
+  whatsappLink: 'https://wa.me/553190913839',
   instagram: '[@SEU PERFIL]',
   instagramLink: '',
   razaoSocial: '[RAZÃO SOCIAL]',
